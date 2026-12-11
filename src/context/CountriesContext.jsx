@@ -11,8 +11,8 @@ export function CountriesProvider({ children }) {
     setStatus("loading");
     setError("");
     try {
-      // public/countries.json theke data fetch kora hocche
-      const res = await fetch("/countries.json");
+      // public/countries.json theke data fetch kora hocche (base path shoho)
+      const res = await fetch(`${import.meta.env.BASE_URL}countries.json`);
       if (!res.ok) throw new Error(`Server responded with ${res.status}`);
       const data = await res.json();
       // Loading state ta chokhe pore tai choto ekta delay
